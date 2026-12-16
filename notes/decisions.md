@@ -1,0 +1,8 @@
+# Engineering Decisions Log
+
+- **2026-12-16 — Barcode-only scope:** Scoped the system strictly to packaged product barcodes rather than OCR or cooked-dish photo recognition so the Bachelor prototype stays reliable, fast to test, and free of unreliable visual guesswork on hidden dish ingredients.
+- **2026-12-16 — `zxing-cpp` over `pyzbar`:** Selected `zxing-cpp` for barcode decoding because it ships as a self-contained Python wheel across Windows and Linux cloud containers without requiring OS-level `libzbar0` installation.
+- **2026-12-16 — `opencv-python-headless`:** Selected headless OpenCV to avoid missing `libGL.so.1` GUI errors on Streamlit Community Cloud Linux containers.
+- **2026-12-16 — Open Food Facts API v2 + offline cache fallback:** Selected Open Food Facts API v2 (`https://world.openfoodfacts.org/api/v2/product/{barcode}.json`, ODbL license) with a custom `User-Agent` header and a local cached product catalog (`data/products_cache.json`) so lookups remain reproducible and demos still work if live API connectivity is slow or unavailable.
+- **2026-12-16 — Transparent rule-based EU-14 derivative lexicon:** Used an explicit, auditable rule dictionary with false-positive and negation guards instead of a black-box ML classifier so every allergen warning shows the exact trigger ingredient and stays lightweight (<1 GB RAM) on free cloud hosting.
+- **2026-12-16 — Free cloud hosting target:** Selected Streamlit Community Cloud (connected to GitHub) because it runs pure Python web interfaces with native browser camera input (`st.camera_input`) at zero cost and without requiring a Google account.
