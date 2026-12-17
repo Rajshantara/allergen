@@ -1,0 +1,12 @@
+barcode,product_name,country_query,raw_allergens_tags,extra_eu14_detected,matched_triggers,source_url
+8410076801180,Crunchy oats&honey,united-kingdom,NA,gluten,gluten: oats,https://world.openfoodfacts.org/product/8410076801180
+6410500090014,Knäckebrot mit Roggensauerteig,united-kingdom,en:gluten,soybeans,soybeans: soy lecithin,https://world.openfoodfacts.org/product/6410500090014
+8410076801197,Crunchy Oats & Dark Chocolate,united-kingdom,en:soybeans,gluten,gluten: oat,https://world.openfoodfacts.org/product/8410076801197
+4056489238072,Aceto Balsamico Di Modena,united-kingdom,NA,sulphites,sulphites: sulfite,https://world.openfoodfacts.org/product/4056489238072
+5060337221085,Kefir Drink Original,ireland,NA,milk,"milk: kefir, milk",https://world.openfoodfacts.org/product/5060337221085
+8712566134144,Dijon Originale,ireland,en:Metabisulphite;en:mustard,sulphites,sulphites: potassium metabisulphite,https://world.openfoodfacts.org/product/8712566134144
+8410076600479,Crunchy Oats & Dark Chocolate,ireland,en:soybeans,gluten,gluten: oats,https://world.openfoodfacts.org/product/8410076600479
+5410041435702,098230 TUC Original,latvia,en:eggs;en:gluten,sulphites,sulphites: sodium metabisulfite,https://world.openfoodfacts.org/product/5410041435702
+4056489413455,Rolled Oat Flakes,latvia,NA,gluten,gluten: oat,https://world.openfoodfacts.org/product/4056489413455
+20255428,Tapioca and prawn crackers classic,latvia,NA,crustaceans,crustaceans: shrimp,https://world.openfoodfacts.org/product/20255428
+20466190,Alaska Pollok Fillets,latvia,NA,fish,fish: cod,https://world.openfoodfacts.org/product/20466190

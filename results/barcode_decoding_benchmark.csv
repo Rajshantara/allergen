@@ -1,0 +1,6 @@
+condition,n_images,exact_decoded,success_rate_pct,ci95_low_pct,ci95_high_pct,enhanced_grayscale_rescues,median_decode_ms,p95_decode_ms
+clean,20,20,100.0,83.9,100.0,0,2.65,4.45
+rotated_12deg,20,20,100.0,83.9,100.0,0,3.17,4.67
+low_contrast,20,20,100.0,83.9,100.0,0,3.11,4.79
+gaussian_blur,20,20,100.0,83.9,100.0,0,2.72,4.02
+downscaled_50pct,20,15,75.0,53.1,88.8,0,1.91,3.33

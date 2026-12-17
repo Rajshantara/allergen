@@ -1,0 +1,131 @@
+{
+  "verification_date": "2026-12-17",
+  "dataset_audit": {
+    "n_products": 324,
+    "country_breakdown": {
+      "ireland": {
+        "total": 53,
+        "extra_detected": 3
+      },
+      "latvia": {
+        "total": 77,
+        "extra_detected": 4
+      },
+      "united-kingdom": {
+        "total": 194,
+        "extra_detected": 4
+      }
+    },
+    "raw_off_tags_with_any_eu14": {
+      "count": 236,
+      "pct": 72.84,
+      "ci95_pct": [
+        67.75,
+        77.39
+      ]
+    },
+    "prototype_with_any_eu14": {
+      "count": 242,
+      "pct": 74.69,
+      "ci95_pct": [
+        69.69,
+        79.12
+      ]
+    },
+    "products_with_extra_allergen_beyond_raw_tags": {
+      "count": 11,
+      "pct": 3.4,
+      "ci95_pct": [
+        1.91,
+        5.98
+      ]
+    },
+    "total_extra_allergen_instances": 11,
+    "local_evaluation_latency_ms": {
+      "median": 2.315,
+      "iqr": 1.83,
+      "p95": 6.401,
+      "max": 111.365
+    }
+  },
+  "barcode_decoding_benchmark": {
+    "n_barcodes_tested": 20,
+    "n_conditions": 5,
+    "n_total_images": 100,
+    "overall_exact_decoded": 95,
+    "overall_success_rate_pct": 95.0,
+    "overall_ci95_pct": [
+      88.82,
+      97.85
+    ],
+    "median_decode_ms": 2.82,
+    "p95_decode_ms": 4.55,
+    "by_condition": [
+      {
+        "condition": "clean",
+        "n_images": 20,
+        "exact_decoded": 20,
+        "success_rate_pct": 100.0,
+        "ci95_low_pct": 83.9,
+        "ci95_high_pct": 100.0,
+        "enhanced_grayscale_rescues": 0,
+        "median_decode_ms": 2.65,
+        "p95_decode_ms": 4.45
+      },
+      {
+        "condition": "rotated_12deg",
+        "n_images": 20,
+        "exact_decoded": 20,
+        "success_rate_pct": 100.0,
+        "ci95_low_pct": 83.9,
+        "ci95_high_pct": 100.0,
+        "enhanced_grayscale_rescues": 0,
+        "median_decode_ms": 3.17,
+        "p95_decode_ms": 4.67
+      },
+      {
+        "condition": "low_contrast",
+        "n_images": 20,
+        "exact_decoded": 20,
+        "success_rate_pct": 100.0,
+        "ci95_low_pct": 83.9,
+        "ci95_high_pct": 100.0,
+        "enhanced_grayscale_rescues": 0,
+        "median_decode_ms": 3.11,
+        "p95_decode_ms": 4.79
+      },
+      {
+        "condition": "gaussian_blur",
+        "n_images": 20,
+        "exact_decoded": 20,
+        "success_rate_pct": 100.0,
+        "ci95_low_pct": 83.9,
+        "ci95_high_pct": 100.0,
+        "enhanced_grayscale_rescues": 0,
+        "median_decode_ms": 2.72,
+        "p95_decode_ms": 4.02
+      },
+      {
+        "condition": "downscaled_50pct",
+        "n_images": 20,
+        "exact_decoded": 15,
+        "success_rate_pct": 75.0,
+        "ci95_low_pct": 53.1,
+        "ci95_high_pct": 88.8,
+        "enhanced_grayscale_rescues": 0,
+        "median_decode_ms": 1.91,
+        "p95_decode_ms": 3.33
+      }
+    ]
+  },
+  "live_api_latency": {
+    "n_attempted": 10,
+    "live_hits": 10,
+    "cache_fallbacks": 0,
+    "median_ms": 227.5,
+    "iqr_ms": 43.0,
+    "p95_ms": 262.4,
+    "min_ms": 173.7,
+    "max_ms": 267.8
+  }
+}
