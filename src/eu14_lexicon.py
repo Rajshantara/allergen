@@ -133,6 +133,7 @@ EU14_TERMS: dict[str, list[str]] = {
 FALSE_POSITIVE_PHRASES: dict[str, list[str]] = {
     "gluten": [
         "gluten-free", "gluten free", "free from gluten", "without gluten",
+        "sans gluten", "ohne gluten",
         "buckwheat", "wheat-free", "wheat free",
     ],
     "milk": [
@@ -144,9 +145,13 @@ FALSE_POSITIVE_PHRASES: dict[str, list[str]] = {
         "hemp milk", "pea milk", "cashew milk",
         "coconut cream", "cream of tartar", "ice cream flavour", "lactate", "lactic acid",
         "sodium stearoyl lactylate", "calcium stearoyl lactylate",
+        "yogurt cultures", "yoghurt cultures", "yogurt culture", "yoghurt culture",
+        "live yogurt cultures", "live yoghurt cultures",
+        "yogurt ferments", "yoghurt ferments", "yogurt ferment", "yoghurt ferment",
     ],
     "eggs": [
         "egg-free", "egg free", "without egg", "eggplant", "nutmeg",
+        "bovine alimentary albumin", "bovine albumin",
     ],
     "peanuts": [
         "peanut-free", "peanut free", "free from peanuts",
@@ -164,6 +169,8 @@ FALSE_POSITIVE_PHRASES: dict[str, list[str]] = {
     "sulphites": [
         "sulphite-free", "sulphite free", "sulfite-free", "sulfite free",
         "no added sulphites", "no added sulfites",
+        "sulphite ammonia caramel", "sulfite ammonia caramel",
+        "ammonium sulphite caramel", "ammonium sulfite caramel",
     ],
 }
 
@@ -172,7 +179,7 @@ NON_VEGETARIAN_TERMS: list[str] = [
     "beef", "pork", "chicken", "turkey", "duck", "lamb", "mutton", "veal", "venison",
     "bacon", "ham", "sausage", "salami", "pepperoni", "chorizo", "pancetta", "lard",
     "tallow", "suet", "gelatin", "gelatine", "pork gelatin", "beef gelatin",
-    "meat", "poultry", "rennet", "carmine", "cochineal", "e120", "isinglass",
+    "meat", "poultry", "rennet", "carmine", "cochineal", "e120", "isinglass", "bovine",
     "anchovy", "anchovies", "fish", "salmon", "tuna", "cod", "shrimp", "prawn",
     "crab", "lobster", "squid", "mussel", "oyster", "clam",
 ]

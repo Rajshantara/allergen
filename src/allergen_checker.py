@@ -15,8 +15,11 @@ from src.eu14_lexicon import (
 )
 
 MAY_CONTAIN_SPLIT_RE = re.compile(
-    r"\b(?:may\s+contain(?:\s+traces\s+of)?|produced\s+in\s+a\s+factory\s+that\s+handles|"
-    r"packed\s+in\s+a\s+facility\s+that\s+handles|traces\s+of)\b",
+    r"\b(?:(?:may|can)\s+(?:also\s+)?contain(?:\s+traces\s+of)?|"
+    r"produced\s+in\s+a\s+factory\s+that\s+handles|"
+    r"packed\s+in\s+a\s+facility\s+that\s+handles|"
+    r"the\s+factory\s+produces\s+products\s+that\s+contain|"
+    r"traces\s+of|kann\s+spuren\s+von|peut\s+contenir)\b",
     flags=re.IGNORECASE,
 )
 
@@ -206,3 +209,47 @@ def evaluate_product(
         dietary_conflicts=dietary_conflicts,
         missing_ingredients_warning=missing_ingredients,
     )
+
+
+def find_safe_alternatives(
+    catalog: dict[str, dict],
+    current_barcode: str,
+    current_categories: str,
+    user_allergens: list[str] | None = None,
+    dietary_preferences: list[str] | None = None,
+    limit: int = 3,
+) -> list[dict]:
+    """Suggest up to `limit` SAFE products from the local European catalog matching category overlap."""
+    target_tokens = {
+        tok.strip().lower()
+        for tok in (current_categories or "").split(",")
+        if len(tok.strip()) >= 4
+    }
+    scored: list[tuple[int, dict]] = []
+    for code, entry in catalog.items():
+        if code == current_barcode:
+            continue
+        ing = entry.get("ingredients_text", "")
+        if len(ing.strip()) < 12:
+            continue
+        res = evaluate_product(
+            ingredients_text=ing,
+            allergens_tags=entry.get("allergens_tags", []),
+            traces_tags=entry.get("traces_tags", []),
+            user_allergens=user_allergens,
+            dietary_preferences=dietary_preferences,
+        )
+        if res.verdict != "SAFE":
+            continue
+        cand_tokens = {
+            tok.strip().lower()
+            for tok in str(entry.get("categories", "")).split(",")
+            if len(tok.strip()) >= 4
+        }
+        overlap = len(target_tokens & cand_tokens)
+        if overlap > 0:
+            scored.append((overlap, entry))
+
+    scored.sort(key=lambda pair: (-pair[0], pair[1].get("product_name", "")))
+    return [entry for _, entry in scored[:limit]]
+
