@@ -2,7 +2,10 @@
 
 Web-based barcode information system for automated EU-14 food allergen detection and ingredient verification, developed as a Bachelor thesis prototype (`42484 Information Systems`).
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://allergen-g5sbzdw4tnswn35mwtobzk.streamlit.app/)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Rajshantara/allergen/blob/main/notebooks/verification_report.ipynb)
+
+- **Live Web Prototype:** https://allergen-g5sbzdw4tnswn35mwtobzk.streamlit.app/
 
 ## Overview
 
